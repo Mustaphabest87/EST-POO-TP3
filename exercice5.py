@@ -54,6 +54,12 @@ class Compte:
         import copy
         return copy.copy(self)  # nouvel objet, meme numero
 
+    def __eq__(self, autre):
+        return isinstance(autre, Compte) and self._numero == autre._numero
+
+    def __hash__(self):
+        return hash(self._numero)
+
     def __str__(self):
         return f"Compte {self._numero} ({self._titulaire}): {self._solde:.2f}"
 
